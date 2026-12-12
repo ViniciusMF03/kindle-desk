@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kindle Desk</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Kindle Desk</h1>
+      <span id="status" class="status"></span>
+    </header>
+
+    <section>
+      <h2>Today's note</h2>
+      <textarea id="note" rows="5" maxlength="2000" placeholder="What matters today?"></textarea>
+      <button id="save-note" class="primary">Save note</button>
+    </section>
+
+    <section>
+      <h2>Tasks</h2>
+      <form id="add-task">
+        <input id="task-text" type="text" maxlength="200" placeholder="New task" autocomplete="off">
+        <button type="submit" class="primary">Add</button>
+      </form>
+      <ul id="tasks"></ul>
+      <button id="clear-done" class="link">Remove finished tasks</button>
+    </section>
+
+    <section>
+      <h2>Word of the day</h2>
+      <p id="word" class="word"></p>
+    </section>
+
+    <details id="settings">
+      <summary>Settings</summary>
+      <label>
+        Access token (the server's ACCESS_TOKEN)
+        <input id="token" type="password" autocomplete="off">
+      </label>
+    </details>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

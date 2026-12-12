@@ -1,0 +1,22 @@
+# Render Blueprint: Render reads this file to create the web service.
+# Docs: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: kindle-desk
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: ACCESS_TOKEN
+        generateValue: true   # Render makes a random secret; copy it from the dashboard
+      - key: DATABASE_URL
+        sync: false           # You type this in the dashboard (from Turso)
+      - key: DATABASE_AUTH_TOKEN
+        sync: false
+      - key: TZ
+        value: America/Campo_Grande   # Your time zone (used for the word of the day)
